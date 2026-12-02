@@ -60,41 +60,6 @@ sequenceDiagram
 |  - knife CLI           |      |  - Node Metadata & RSA Keys|      |  - Converges State     |
 +------------------------+      +----------------------------+      +------------------------+
 ```
-
-```mermaid
-flowchart LR
-    subgraph WS["Chef Workstation (Author & Test)"]
-        Repo["chef-repo (Cookbooks, Roles, Env, Data Bags)"]
-        Tools["chef CLI / Test Kitchen / Cookstyle / ChefSpec"]
-        Knife["knife CLI"]
-        Repo --> Tools
-        Repo --> Knife
-    end
-
-    subgraph SRV["Chef Infra Server (Central Hub)"]
-        Store["Cookbooks, Roles, Environments & Data Bags"]
-        NodeDB["Node Metadata & Run-Lists"]
-        Auth["RSA Key Auth & Search Index"]
-    end
-
-    subgraph NODES["Managed Nodes (Target Infrastructure)"]
-        subgraph N1["Node (Linux / Windows / Cloud VM)"]
-            Client["chef-client Agent"]
-            Ohai["Ohai (System Profiler)"]
-            Res["Resources (package, service, template, file)"]
-            Client --> Ohai
-            Client --> Res
-        end
-    end
-
-    SM["Chef Supermarket (Community Cookbooks)"]
-
-    SM -. "pull community cookbooks" .-> WS
-    Knife -- "1. knife cookbook upload / bootstrap (HTTPS + RSA)" --> SRV
-    Client -- "2. pull run-list & cookbooks (HTTPS)" --> SRV
-    Client -. "3. report updated node status" .-> SRV
-```
-
 </details>
 
 ---
@@ -197,3 +162,22 @@ The community repository (similar to Ansible Galaxy or Docker Hub) for sharing a
 3. **Upload:** Push the cookbook to the **Chef Infra Server** using `knife`.
 4. **Bootstrap:** Install `chef-client` on a target **Node** and assign its run-list.
 5. **Converge:** `chef-client` runs **Ohai**, pulls the run-list/cookbooks from the server, and brings the node into the desired state.
+
+---
+
+## Chef Licensing & Cinc ("Cinc Is Not Chef")
+
+While Chef's source code is Apache 2.0 open source, its official pre-built binaries have been governed by the **Chef EULA** since 2019. **Cinc** (*Cinc Is Not Chef*) compiles Chef's open-source code without Chef trademarks or proprietary components so teams can run free, pre-built packages in production.
+
+| Aspect | Chef (Official / Progress) | Cinc (*Cinc Is Not Chef*) |
+| :--- | :--- | :--- |
+| **Source Code License** | Apache 2.0 (Open Source) | Apache 2.0 (built from Chef's OSS source) |
+| **Binary / Package License** | Chef EULA (restricts free commercial/prod use) | Apache 2.0 (free for unlimited production nodes) |
+| **Pre-built Packages** | `chef-client`, `chef-workstation`, `chef-server` | `cinc-client`, `cinc-workstation`, `cinc-server`, `cinc-auditor` |
+| **Install Paths & Binaries** | `/opt/chef`, `/opt/chef-workstation` (`chef-client`, `chef-solo`) | `/opt/cinc`, `/opt/cinc-workstation` (`cinc-client`, `cinc-solo`; compatibility wrappers available) |
+| **EULA Acceptance** | Requires `--chef-license accept` / `CHEF_LICENSE=accept` | No license prompt or acceptance required |
+| **Branding & Telemetry** | Official Chef trademarks & product telemetry | Chef trademarks, proprietary bits & telemetry removed |
+| **Chef Automate (Web UI)** | Included in commercial Chef stack (reporting/compliance UI) | Not available (no Cinc equivalent; often paired with solo/zero mode or Chef Server) |
+| **Releases & Support** | Day-zero upstream releases + paid enterprise SLA support | Tracks upstream (slight release lag) + community/best-effort support |
+| **Cookbook Compatibility** | Native | Drop-in compatible (same cookbooks, Ohai, resources) |
+| **When to Use** | Paid enterprise support / Chef Automate stack | Running Chef-compatible automation freely in production |
