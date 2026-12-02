@@ -128,6 +128,10 @@ sudo chef-server-ctl status   # same as: sudo cinc-server-ctl status
 ```bash
 # Download the latest Cinc Server .deb for Ubuntu 24.04
 # Version 15.10.125 — check https://downloads.cinc.sh/files/stable/cinc-server/ for newer releases
+22.04 LTS
+curl -O https://downloads.cinc.sh/files/stable/cinc-server/15.10.125/ubuntu/22.04/cinc-server-core_15.10.125-1_amd64.deb
+
+24.04 LTS
 wget https://downloads.cinc.sh/files/stable/cinc-server/15.10.125/ubuntu/24.04/cinc-server-core_15.10.125-1_amd64.deb
 
 # Install
