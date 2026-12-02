@@ -212,6 +212,7 @@ Expected `systemctl status` output:
 
 ```bash
 # Create an admin user (saves private key to admin.pem)
+sudo mkdir -p /etc/cinc
 sudo cinc-server-ctl user-create admin Admin User admin@example.com 'AdminPassword123!' \
   --filename /etc/cinc/admin.pem
 
