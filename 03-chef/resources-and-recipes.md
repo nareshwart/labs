@@ -1,18 +1,16 @@
-# Recipes & Built-in Resources Guide (Standalone Local Runs)
+# Built-in Resources & Recipes
 
-## What Is a Recipe?
+## What Are Chef Resources?
 
-A **recipe** is a Ruby DSL file (e.g., `setup_webapp.rb`) that declares the **desired state** of a machine using **resources** (`package`, `file`, `directory`, `service`, `user`, `execute`, etc.).
+A **resource** is the smallest, fundamental building block in Chef / Cinc. It is a declarative Ruby statement that describes **one specific piece of your system** (such as a package, file, directory, user, cron job, or service) and the **desired state** it should be in.
 
-You **do not need a cookbook or a server** to write and run a recipe locally — you can run any standalone `.rb` recipe file directly on your machine using `cinc-apply` (or `chef-apply`).
+Key characteristics of Chef resources:
+- **Declarative ("what", not "how"):** You state *what* you want (e.g., *"ensure `nginx` is installed and running"*), rather than writing OS-specific shell scripts.
+- **Cross-platform abstraction:** A single `package 'nginx'` or `service 'nginx'` resource automatically uses the right backend tool (`apt`, `dnf`, `yum`, `systemd`, etc.) based on the OS.
+- **Idempotent:** Chef checks the system's current state first and only makes changes if the current state differs from the desired state.
+- **Building blocks of recipes:** If **resources** are the individual bricks, a **recipe** is the ordered file that puts those bricks together.
 
-Key rules about recipes:
-- **Executed in order:** Resources run top-to-bottom in the order they appear in the file.
-- **Two-phase execution:**
-  1. **Compile phase:** Evaluates Ruby variables/logic and builds a list of resources to manage.
-  2. **Converge phase:** Checks each resource's current state and applies changes **only if needed** (idempotency).
-
-> Official guide: [About Recipes — docs.chef.io](https://docs.chef.io/recipes/) | [Recipe DSL Reference](https://docs.chef.io/dsl_recipe/)
+> Official reference: [All Infra Resources — docs.chef.io](https://docs.chef.io/resources/)
 
 ---
 
@@ -34,6 +32,22 @@ end
 | `'resource_name'` | The default "name property" (e.g., package name, file path, username) | `'nginx'`, `'/etc/motd'`, `'webapp'` |
 | `properties` | Configuration settings for that resource | `mode '0644'`, `owner 'root'`, `content '...'` |
 | `action` | What to do (`:install`, `:create`, `:start`, etc.). If omitted, uses the resource's default action. | `action :install` or `action [:enable, :start]` |
+
+---
+
+## What Is a Recipe?
+
+A **recipe** is a Ruby DSL file (e.g., `setup_webapp.rb`) that declares the **desired state** of a machine using **resources** (`package`, `file`, `directory`, `service`, `user`, `execute`, etc.).
+
+You **do not need a cookbook or a server** to write and run a recipe locally — you can run any standalone `.rb` recipe file directly on your machine using `cinc-apply` (or `chef-apply`).
+
+Key rules about recipes:
+- **Executed in order:** Resources run top-to-bottom in the order they appear in the file.
+- **Two-phase execution:**
+  1. **Compile phase:** Evaluates Ruby variables/logic and builds a list of resources to manage.
+  2. **Converge phase:** Checks each resource's current state and applies changes **only if needed** (idempotency).
+
+> Official guide: [About Recipes — docs.chef.io](https://docs.chef.io/recipes/) | [Recipe DSL Reference](https://docs.chef.io/dsl_recipe/)
 
 ---
 
