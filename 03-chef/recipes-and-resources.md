@@ -126,17 +126,17 @@ end
 
 Use **`cinc-apply`** (or `chef-apply` if using official Chef Workstation) to execute a single `.rb` recipe file directly:
 
-### 1. Preview Without Making Changes (`--why-run` / `-W`)
+### 1. Check Ruby Syntax First
 ```bash
-sudo cinc-apply --why-run setup_webapp.rb
+ruby -c setup_webapp.rb
 ```
 
 ### 2. Apply the Recipe Locally
 ```bash
-# Cinc Workstation
+# Cinc
 sudo cinc-apply setup_webapp.rb
 
-# Official Chef Workstation
+# Official Chef
 sudo chef-apply setup_webapp.rb
 ```
 
@@ -293,10 +293,10 @@ end
    ```bash
    sudo cinc-shell -z
    ```
-2. **Dry-Run Preview (`--why-run`):**
-   Preview exactly which resources and actions will trigger without modifying the system:
+2. **Dry-Run Preview with `cinc-client --why-run`:**
+   When running cookbooks via `cinc-client`, preview what will change without modifying the system:
    ```bash
-   sudo cinc-apply --why-run setup_webapp.rb
+   sudo cinc-client -z --why-run -o 'recipe[my_cookbook]'
    ```
 3. **Inspect Local Gem Source (Workstation):**
    All built-in resource definitions are installed locally on your workstation under `/opt/cinc-workstation/embedded/lib/ruby/gems/*/gems/chef-*/lib/chef/resource/` (or `/opt/chef-workstation/...`), letting you inspect every property and default value offline.

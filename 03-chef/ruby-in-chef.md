@@ -259,12 +259,9 @@ cookstyle demo_ruby.rb
 # 3. Auto-fix safe formatting/style issues with Cookstyle
 cookstyle -a demo_ruby.rb
 
-# 4. Dry-run locally without modifying the system
-sudo cinc-apply --why-run demo_ruby.rb
-
-# 5. Execute locally
+# 4. Execute standalone recipe locally
 sudo cinc-apply demo_ruby.rb
 
-# 6. Interactive Chef Ruby console (experiment live)
+# 5. Interactive Chef Ruby console (experiment live)
 sudo cinc-shell -z
 ```
