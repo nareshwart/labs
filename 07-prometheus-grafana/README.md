@@ -1,114 +1,33 @@
-# Kubernetes Monitoring Guide with Prometheus and Grafana
+# Prometheus & Grafana
 
-This repository contains an end-to-end Kubernetes monitoring setup built around the Prometheus Community `kube-prometheus-stack` Helm chart.
+Learn how Prometheus collects and stores metrics, and how Grafana queries and visualizes them. The concepts explain the architecture and configuration; the labs provide hands-on exercises.
 
-It is designed for two goals:
+## Concepts
 
-1. Deploy Prometheus and Grafana quickly in a Kubernetes cluster.
-2. Learn cluster, node, pod, workload, and custom application metrics through a reusable Kubernetes monitoring setup.
+| # | Topic | What you'll learn |
+| :---: | :--- | :--- |
+| 1 | [Prometheus Overview and Architecture](./concepts/prometheus-overview-arch.md) | Prometheus components, metric scraping, storage, queries, and alert flow |
+| 2 | [Understanding `prometheus.yaml`](./concepts/prometheus-yaml-explained.md) | Configuration fields and examples for VMs, applications, databases, and Kubernetes |
+| 3 | [What Is Grafana? Architecture Overview](./concepts/grafana-overview-arch.md) | How Grafana queries Prometheus and turns results into dashboards |
+| 4 | [PromQL Queries for the Prometheus UI](./concepts/promql-queries.md) | Query target health, host resources, and application or exporter metrics |
+| 5 | [PromQL Query Basics](./concepts/promql-query-basics.md) | Build expressions with metrics, label filters, range selectors, functions, and aggregations |
 
-What is included:
+## Hands-on labs
 
-- A pinned `kube-prometheus-stack` values file.
-- Preloaded Grafana dashboards via ConfigMaps.
-- A sample application that exposes Prometheus metrics.
-- A post-install `ServiceMonitor` for the sample application.
-- A `kubeadm` control plane scraping manifest for `etcd`, `kube-scheduler`, and `kube-controller-manager`.
-- A cleanup script to remove the full setup.
-- A step-by-step guide that can be repeated later for self-learning.
+| Lab | Topic | What you'll do |
+| :---: | :--- | :--- |
+| [Lab 01: Install Prometheus and Node Exporter](./labs/lab01-prometheus-installation.md) | Metrics collection setup | Install Prometheus and node_exporter and run node_exporter as a service |
+| [Lab 02: Configure Prometheus](./labs/lab02-prometheus-configuration.md) | Scrape configuration | Configure `prometheus.yaml`, start Prometheus, and verify targets |
+| [Lab 03: Install Grafana](./labs/lab03-grafana-installation.md) | Dashboard platform setup | Install Grafana and access its web interface |
+| [Lab 04: Connect Grafana to Prometheus](./labs/lab04-grafana-prometheus-datasource.md) | Data source setup | Add Prometheus as a Grafana data source and test the connection |
+| [Lab 05: Create a Grafana Dashboard](./labs/lab05-grafana-dashboard.md) | Metrics visualization | Build and save a host dashboard with CPU and memory panels |
 
-## Repository Layout
+## Suggested learning path
 
-- `monitoring/helm-values/kube-prometheus-stack-values.yaml`
-- `monitoring/manifests/demo-app.yaml`
-- `monitoring/post-install/demo-app-servicemonitor.yaml`
-- `monitoring/manifests/grafana-dashboard-cluster-overview.yaml`
-- `monitoring/manifests/grafana-dashboard-namespace-health.yaml`
-- `monitoring/manifests/grafana-dashboard-workload-performance.yaml`
-- `monitoring/kubeadm/kubeadm-control-plane-scrape.yaml`
-- `scripts/cleanup.sh`
+Read the concepts first, then complete Labs 01–05 in order. Labs 04–05 depend on Prometheus being installed and configured and Grafana being available.
 
-## Quick Start
+## Repository folders
 
-Follow the full runbook in [docs/END_TO_END_GUIDE.md](/Users/nareshwar/prom-grafana/docs/END_TO_END_GUIDE.md).
-
-The short version is:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
-
-kubectl create namespace monitoring
-kubectl apply -f monitoring/manifests/
-
-helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-helm repo update
-
-helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
-  --namespace monitoring \
-  --version 83.6.0 \
-  -f monitoring/helm-values/kube-prometheus-stack-values.yaml
-
-kubectl apply -f monitoring/post-install/
-
-CONTROL_PLANE_IP=$(kubectl get node -l node-role.kubernetes.io/control-plane -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
-sed "s/KUBEADM_CONTROL_PLANE_IP/${CONTROL_PLANE_IP}/g" monitoring/kubeadm/kubeadm-control-plane-scrape.yaml | kubectl apply -f -
-```
-
-Get a worker node external IP and open Grafana through the NodePort:
-
-```bash
-kubectl get nodes -o wide
-```
-
-Open `http://WORKER_NODE_EXTERNAL_IP:32000` and sign in with:
-
-- User: `admin`
-- Password: `prom-grafana-demo`
-
-Direct dashboard URLs:
-
-- `http://WORKER_NODE_EXTERNAL_IP:32000/d/k8s-cluster-overview-guide/kubernetes-cluster-overview`
-- `http://WORKER_NODE_EXTERNAL_IP:32000/d/k8s-namespace-health-guide/kubernetes-namespace-health`
-- `http://WORKER_NODE_EXTERNAL_IP:32000/d/k8s-workload-performance-guide/kubernetes-workload-performance`
-
-To remove the full setup later:
-
-```bash
-chmod +x scripts/cleanup.sh
-./scripts/cleanup.sh
-```
-
-## What Gets Scraped
-
-This setup covers the standard metrics that are realistically available from inside most Kubernetes clusters:
-
-- Kubernetes API server metrics
-- Prometheus Operator metrics
-- Prometheus metrics
-- Alertmanager metrics
-- Grafana metrics
-- Node exporter metrics from every node
-- Kube-state-metrics object state metrics
-- Kubelet metrics
-- cAdvisor container metrics
-- `/metrics/probes` kubelet probe metrics
-- Sample application metrics through a `ServiceMonitor`
-
-Optional support is also included for:
-
-- `kube-scheduler`
-- `kube-controller-manager`
-- `etcd`
-
-For your `kubeadm` cluster, this repo includes a dedicated manifest to scrape those control plane targets from the single control-plane node.
-
-## Notes
-
-- The pinned `kube-prometheus-stack` chart version in this repo requires Kubernetes `1.25+`.
-- The `kubeadm` control plane manifest assumes a `1 master / 2 worker` topology and a single control-plane node IP.
-- Grafana is exposed on NodePort `32000` and Prometheus on NodePort `32090`.
-- On GCP, allow inbound firewall access to TCP `32000` and `32090` to reach those services from your browser.
-- Grafana and Prometheus run without persistent volumes in this guide setup.
-- Any historical metrics and Grafana state are lost if the pods restart or the release is removed.
-- “All metrics possible” in Kubernetes is not a literal guarantee. Some metrics are unavailable on managed control planes, disabled by security policy, or hidden behind vendor integrations.
-- This repo aims for broad practical in-cluster coverage with a clean self-learning path.
+- [`concepts/`](./concepts/) — architecture and configuration explanations
+- [`labs/`](./labs/) — step-by-step installation and configuration exercises
+- [`img/`](./img/) — architecture diagrams used by the guides
