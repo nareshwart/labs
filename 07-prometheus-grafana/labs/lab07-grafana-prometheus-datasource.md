@@ -36,4 +36,4 @@ Grafana should report that the data source is working. Menu names may differ sli
 - If Grafana runs in a container, remember that `127.0.0.1` inside the container points to that container. Use a reachable service name or host address.
 - Review Grafana logs with `sudo journalctl -u grafana-server -n 50 --no-pager`.
 
-Once the data source test passes, use it when [creating a dashboard](./lab07-grafana-dashboard.md).
+Once the data source test passes, use it when [creating a dashboard](./lab08-grafana-dashboard.md).

@@ -1,6 +1,6 @@
 # Create a Grafana Dashboard
 
-This guide creates a basic host-monitoring dashboard using metrics from Prometheus and node_exporter. First make sure the [Prometheus data source is configured](./lab06-grafana-prometheus-datasource.md) and the `node` target is **UP** on Prometheus's `/targets` page.
+This guide creates a basic host-monitoring dashboard using metrics from Prometheus and node_exporter. First make sure the [Prometheus data source is configured](./lab07-grafana-prometheus-datasource.md) and the `node` target is **UP** on Prometheus's `/targets` page.
 
 ## 1. Create a dashboard
 

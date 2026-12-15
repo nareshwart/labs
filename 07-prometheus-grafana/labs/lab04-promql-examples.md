@@ -270,4 +270,4 @@ If a query returns no data:
 ---
 
 ## Next Steps
-- Continue to [Lab 05: Install Grafana](./lab05-grafana-installation.md), and later visualize these queries on dashboards in [Lab 07: Create a Grafana Dashboard](./lab07-grafana-dashboard.md).
+- Continue to [Lab 05: Kubernetes API Monitoring](./lab05-kube-api-monitoring.md), or proceed to [Lab 06: Install Grafana](./lab06-grafana-installation.md) and visualize these queries on dashboards in [Lab 08: Create a Grafana Dashboard](./lab08-grafana-dashboard.md).

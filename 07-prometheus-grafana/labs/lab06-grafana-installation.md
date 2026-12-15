@@ -68,4 +68,4 @@ Grafana listens on port `3000` by default. Sign in with the initial account `adm
 
 Restrict access to port `3000` to trusted users or networks using your firewall and network controls. For production, use HTTPS and an appropriate authentication method; do not expose an unauthenticated Grafana service to the public internet.
 
-Next, [connect Grafana to Prometheus](./lab06-grafana-prometheus-datasource.md), then [create a dashboard](./lab07-grafana-dashboard.md).
+Next, [connect Grafana to Prometheus](./lab07-grafana-prometheus-datasource.md), then [create a dashboard](./lab08-grafana-dashboard.md).

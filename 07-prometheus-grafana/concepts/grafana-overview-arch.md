@@ -36,4 +36,4 @@ The browser communicates with Grafana. Grafana's server communicates with Promet
 - Share consistent monitoring views with a team.
 - Query multiple supported data sources from one interface.
 
-For hands-on setup, continue with [Install Grafana](../labs/lab05-grafana-installation.md), then [Connect Grafana to Prometheus](../labs/lab06-grafana-prometheus-datasource.md) and [Create a Grafana dashboard](../labs/lab07-grafana-dashboard.md).
+For hands-on setup, continue with [Install Grafana](../labs/lab06-grafana-installation.md), then [Connect Grafana to Prometheus](../labs/lab07-grafana-prometheus-datasource.md) and [Create a Grafana dashboard](../labs/lab08-grafana-dashboard.md).

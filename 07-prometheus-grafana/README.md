@@ -18,13 +18,14 @@ Learn how Prometheus collects and stores metrics, and how Grafana queries and vi
 | [Lab 02: Configure Prometheus](./labs/lab02-prometheus-configuration.md) | Scrape configuration | Configure `prometheus.yaml`, start Prometheus, and verify targets |
 | [Lab 03: PromQL Step-by-Step Guide](./labs/lab03-promql-step-by-step.md) | PromQL for beginners | Learn PromQL from scratch using Prometheus UI and `node_exporter` metrics |
 | [Lab 04: PromQL Practical Examples](./labs/lab04-promql-examples.md) | PromQL examples | Run host, exporter, and Kubernetes queries in the Prometheus UI |
-| [Lab 05: Install Grafana](./labs/lab05-grafana-installation.md) | Dashboard platform setup | Install Grafana and access its web interface |
-| [Lab 06: Connect Grafana to Prometheus](./labs/lab06-grafana-prometheus-datasource.md) | Data source setup | Add Prometheus as a Grafana data source and test the connection |
-| [Lab 07: Create a Grafana Dashboard](./labs/lab07-grafana-dashboard.md) | Metrics visualization | Build and save a host dashboard with CPU and memory panels |
+| [Lab 05: Kubernetes API Monitoring](./labs/lab05-kube-api-monitoring.md) | Kubernetes scraping | Configure RBAC, tokens, and scrape jobs for Kubernetes API, kubelet, cAdvisor, and kube-state-metrics |
+| [Lab 06: Install Grafana](./labs/lab06-grafana-installation.md) | Dashboard platform setup | Install Grafana and access its web interface |
+| [Lab 07: Connect Grafana to Prometheus](./labs/lab07-grafana-prometheus-datasource.md) | Data source setup | Add Prometheus as a Grafana data source and test the connection |
+| [Lab 08: Create a Grafana Dashboard](./labs/lab08-grafana-dashboard.md) | Metrics visualization | Build and save a host dashboard with CPU and memory panels |
 
 ## Suggested learning path
 
-Read the concepts first, then complete Labs 01–07 in order. Labs 03–07 depend on Prometheus being installed and configured; Labs 06–07 also require Grafana.
+Read the concepts first, then complete Labs 01–08 in order. Labs 03–08 depend on Prometheus being installed and configured; Labs 07–08 also require Grafana.
 
 ## Repository folders
 
